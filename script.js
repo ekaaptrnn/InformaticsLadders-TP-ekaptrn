@@ -71,7 +71,7 @@ const questionDatabase = {
 };
 
 // --- AUDIO ---
-const bgMusic = new Audio('music.mp3'); bgMusic.loop = true; bgMusic.volume = 0.3;
+const bgMusic = new Audio('sound/bg.mp3'); bgMusic.loop = true; bgMusic.volume = 0.3;
 const audioWin = new Audio('sound/win.mp3');
 const audioCorrect = new Audio('sound/benar.mp3');
 const audioWrong = new Audio('sound/salah.mp3');
