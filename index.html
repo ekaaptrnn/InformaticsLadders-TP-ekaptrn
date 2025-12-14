@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Informatics Board Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="setup-screen" class="setup-overlay">
+        <div class="setup-box">
+            <div class="setup-header">
+                <h2>INFORMATICS<br><span>LADDERS</span></h2>
+                <p>Edisi Pembelajaran Digital v3.1</p>
+            </div>
+            
+            <div class="input-section">
+                <label>Jumlah Tim:</label>
+                <select id="team-count" onchange="generateTeamInputs()">
+                    <option value="2">2 Tim</option>
+                    <option value="3">3 Tim</option>
+                    <option value="4">4 Tim</option>
+                    <option value="5">5 Tim</option>
+                    <option value="6" selected>6 Tim</option>
+                </select>
+            </div>
+
+            <div class="input-section">
+                <label>Pilih Materi:</label>
+                <select id="topic-select">
+                    <option value="security">🔒 Keamanan Jaringan Dasar</option>
+                    <option value="python">🐍 Pemrograman Dasar (Python)</option>
+                    <option value="multimedia">🎨 Multimedia Dasar</option>
+                </select>
+            </div>
+
+            <div id="input-grid" class="input-grid"></div>
+            
+            <button class="btn-start" onclick="startGame()">MULAI PETUALANGAN</button>
+        </div>
+    </div>
+
+    <div class="main-layout" id="game-layout" style="display: none;">
+        
+        <div class="left-panel">
+            <div class="game-header">
+                <h1>INFORMATICS<br><span style="color:var(--primary)">LADDERS</span></h1>
+                <p id="topic-display-text" style="color:var(--accent); font-weight:800; font-size:0.8rem; margin-top:5px;">Materi: ...</p>
+            </div>
+
+            <div class="turn-card">
+                <div id="turn-color-indicator" class="turn-bar"></div>
+                <div class="turn-info">
+                    <p>GILIRAN</p>
+                    <h2 id="current-player-name">...</h2>
+                </div>
+                <div class="dice-area">
+                    <div id="dice-display">🎲</div>
+                    <button id="roll-btn" onclick="rollDice()">KOCOK</button>
+                </div>
+            </div>
+
+            <div class="rules-card">
+                <h3>ATURAN MAIN</h3>
+                <ul>
+                    <li>🎲 <strong>Jalan:</strong> Kocok dadu untuk maju.</li>
+                    <li>🚀 <strong>Tangga:</strong> Jawab Benar = Naik.</li>
+                    <li>🐞 <strong>Bug:</strong> Jawab Benar = Selamat.</li>
+                    <li>❓ <strong>Soal:</strong> Bonus XP.</li>
+                    <li>🏆 <strong>Menang:</strong> Capai kotak 100.</li>
+                </ul>
+            </div>
+
+            <button class="btn-exit" onclick="exitGame()">KELUAR</button>
+        </div>
+
+        <div class="board-area">
+            <div class="board-container">
+                <div class="board" id="board"></div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="leaderboard">
+                <h3>KLASEMEN LIVE</h3>
+                <div id="leaderboard-list"></div>
+            </div>
+            
+            <div class="mini-log">
+                <h3>RIWAYAT</h3>
+                <div id="game-log" class="log-content">Menunggu permainan...</div>
+            </div>
+
+            <button id="btn-music" class="btn-music" onclick="toggleMusic()">
+                <span id="text-music">MUSIK: ON</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="question-modal" class="modal hidden">
+        <div class="modal-content popup-anim">
+            <div class="modal-header">
+                <h3>TANTANGAN SISTEM</h3>
+            </div>
+            <div class="modal-body">
+                <p id="q-text">...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ans true" onclick="answer(true)">BENAR</button>
+                <button class="btn-ans false" onclick="answer(false)">SALAH</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="winner-modal" class="modal hidden">
+        <div class="modal-content winner-content popup-anim">
+            <h3>🏆 VICTORY!</h3>
+            <p>Selamat kepada pemenang</p>
+            <div class="podium-list" id="podium-list"></div>
+            <button class="btn-start" onclick="exitGame()">MENU UTAMA</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
